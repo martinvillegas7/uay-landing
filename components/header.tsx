@@ -1,85 +1,99 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import Image from "next/image"
 import { Menu, X } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { messages, navLinks } from "@/lib/catalog"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
-const navLinks = [
-  { name: "Inicio", href: "#inicio" },
-  { name: "Sobre UAY", href: "#sobre-uay" },
-  { name: "Productos", href: "#productos" },
-  { name: "Cómo comprar", href: "#como-comprar" },
-  { name: "Testimonios", href: "#testimonios" },
-  { name: "FAQ", href: "#faq" },
-]
-
 export function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : ""
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [open])
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-blanco-marfil/95 backdrop-blur-sm border-b border-verde-salvia/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <a href="#inicio" className="flex items-center">
-            <img 
-              src="/logo-uay.png" 
-              alt="UAY Sabiduría Ancestral" 
-              className="h-12 lg:h-16 w-auto"
+    <header className="fixed inset-x-0 top-0 z-50 bg-white">
+      <div className="border-b border-ink/10 bg-linen">
+        <p className="px-4 py-2 text-center text-[10px] leading-relaxed font-medium uppercase tracking-[0.16em] text-forest/80 sm:text-[11px] sm:tracking-[0.22em]">
+          Envíos a toda Colombia <span className="px-1.5 text-gold">·</span> Asesoría personalizada por WhatsApp
+        </p>
+      </div>
+
+      <div className="border-b border-ink/10">
+        <div className="mx-auto flex h-[4.25rem] max-w-[1280px] items-center justify-between gap-6 px-5 lg:h-[4.75rem] lg:px-10">
+          <a href="#inicio" className="shrink-0" aria-label="UAY, inicio">
+            <Image
+              src="/images/logo-dark.png"
+              alt="UAY Sabiduría Ancestral"
+              width={700}
+              height={700}
+              priority
+              className="h-12 w-12 lg:h-14 lg:w-14"
             />
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden items-center gap-7 xl:gap-9 lg:flex" aria-label="Principal">
             {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                className="text-sm text-marron-tierra/80 hover:text-verde-salvia transition-colors duration-200"
+                className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors hover:text-forest"
               >
                 {link.name}
               </a>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
           <div className="hidden lg:block">
-            <WhatsAppButton variant="header" />
+            <WhatsAppButton message={messages.order} context="Pedido">
+              Pedir por WhatsApp
+            </WhatsAppButton>
           </div>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden text-verde-salvia"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          <button
+            type="button"
+            className="inline-flex size-10 items-center justify-center text-ink lg:hidden"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setOpen((value) => !value)}
           >
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-verde-salvia/20 animate-in fade-in slide-in-from-top-2 duration-200">
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
+      {open && (
+        <nav
+          id="menu-movil"
+          className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-100%)] overflow-y-auto border-b border-ink/10 bg-white px-5 py-6 lg:hidden"
+          aria-label="Móvil"
+        >
+          <ul className="flex flex-col">
+            {navLinks.map((link) => (
+              <li key={link.href} className="border-b border-ink/10">
                 <a
-                  key={link.name}
                   href={link.href}
-                  className="text-sm text-marron-tierra/80 hover:text-verde-salvia transition-colors py-2"
-                  onClick={() => setIsMenuOpen(false)}
+                  className="block py-4 font-serif text-3xl text-ink"
+                  onClick={() => setOpen(false)}
                 >
                   {link.name}
                 </a>
-              ))}
-              <div className="pt-4">
-                <WhatsAppButton variant="header" className="w-full justify-center" />
-              </div>
-            </nav>
+              </li>
+            ))}
+          </ul>
+          <div className="pt-6">
+            <WhatsAppButton message={messages.order} context="Pedido" className="w-full">
+              Pedir por WhatsApp
+            </WhatsAppButton>
           </div>
-        )}
-      </div>
+        </nav>
+      )}
     </header>
   )
 }
