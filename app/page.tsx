@@ -7,7 +7,6 @@ import { OriginSection } from "@/components/origin-section"
 import { KitSection } from "@/components/kit-section"
 import { PurchaseSection } from "@/components/purchase-section"
 import { Footer } from "@/components/footer"
-import { WhatsAppModal } from "@/components/whatsapp-modal"
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -36,7 +35,6 @@ export default function Home() {
         <PurchaseSection />
       </main>
       <Footer />
-      <WhatsAppModal />
     </>
   )
 }

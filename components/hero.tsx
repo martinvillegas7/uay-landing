@@ -27,7 +27,7 @@ export function Hero() {
             >
               Ver los esenciales
             </a>
-            <WhatsAppButton message={messages.advice} context="Asesoría personalizada" variant="line">
+            <WhatsAppButton message={messages.advice} variant="line">
               Asesoría por WhatsApp
             </WhatsAppButton>
           </div>

@@ -50,7 +50,7 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <WhatsAppButton message={messages.order} context="Pedido">
+            <WhatsAppButton message={messages.order}>
               Pedir por WhatsApp
             </WhatsAppButton>
           </div>
@@ -88,7 +88,7 @@ export function Header() {
             ))}
           </ul>
           <div className="pt-6">
-            <WhatsAppButton message={messages.order} context="Pedido" className="w-full">
+            <WhatsAppButton message={messages.order} className="w-full">
               Pedir por WhatsApp
             </WhatsAppButton>
           </div>
