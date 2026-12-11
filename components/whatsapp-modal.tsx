@@ -1,71 +1,71 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { MessageCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-
-const whatsappNumbers = [
-  { label: "+57 310 504 6813", phone: "573105046813" },
-  { label: "+57 311 321 8772", phone: "573113218772" },
-]
+import { ArrowUpRight } from "lucide-react"
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
+import { WHATSAPP_EVENT, WHATSAPP_LINES, messages, whatsAppHref, type WhatsAppDetail } from "@/lib/catalog"
 
 export function WhatsAppModal() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [customMessage, setCustomMessage] = useState("")
+  const [open, setOpen] = useState(false)
+  const [detail, setDetail] = useState<WhatsAppDetail>({
+    message: messages.advice,
+    context: "Asesoría personalizada",
+  })
 
   useEffect(() => {
-    const handleOpen = (event: CustomEvent<{ productName?: string; message?: string }>) => {
-      const { productName, message } = event.detail || {}
-
-      if (message) {
-        setCustomMessage(message)
-      } else if (productName) {
-        setCustomMessage(`Hola UAY, quiero comprar ${productName}`)
-      } else {
-        setCustomMessage("Hola UAY, quiero asesoría para mi piel")
+    const handleOpen = (event: Event) => {
+      const custom = event as CustomEvent<WhatsAppDetail>
+      if (custom.detail?.message) {
+        setDetail(custom.detail)
       }
-
-      setIsOpen(true)
+      setOpen(true)
     }
 
-    window.addEventListener("openWhatsAppModal", handleOpen as EventListener)
-    return () => window.removeEventListener("openWhatsAppModal", handleOpen as EventListener)
+    window.addEventListener(WHATSAPP_EVENT, handleOpen)
+    return () => window.removeEventListener(WHATSAPP_EVENT, handleOpen)
   }, [])
 
-  const handleWhatsAppClick = (phone: string) => {
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(customMessage)}`
-    window.open(url, "_blank")
-    setIsOpen(false)
-  }
-
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-md bg-blanco-marfil border-beige-almendra">
-        <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-marron-tierra text-center">
-            Escríbenos por WhatsApp
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-none border border-ink/10 bg-white p-0 shadow-[0_30px_80px_rgba(27,48,34,0.16)] sm:max-w-[460px]">
+        <div className="border-b border-ink/10 px-7 pt-7 pb-6 pr-14">
+          <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-gold">WhatsApp</p>
+          <DialogTitle className="mt-3 font-serif text-[2.35rem] leading-none font-medium tracking-[-0.02em] text-ink">
+            Elige una línea
           </DialogTitle>
-        </DialogHeader>
+          <DialogDescription className="mt-3 text-sm leading-relaxed text-ink/70">
+            {detail.context}. El mensaje queda listo: solo eliges con quién hablar.
+          </DialogDescription>
+        </div>
 
-        <div className="py-6">
-          <p className="text-center text-muted-foreground mb-6">Elige un número para iniciar tu conversación</p>
+        <div className="bg-linen px-7 py-5">
+          <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-earth">Mensaje</p>
+          <p className="mt-2 font-serif text-[1.35rem] leading-snug font-medium text-forest italic">
+            {detail.message}
+          </p>
+        </div>
 
-          <div className="space-y-3">
-            {whatsappNumbers.map((item) => (
-              <Button
-                key={item.phone}
-                variant="outline"
-                className="w-full h-14 border-verde-salvia text-verde-salvia hover:bg-verde-salvia hover:text-blanco-marfil transition-all duration-300 bg-transparent"
-                onClick={() => handleWhatsAppClick(item.phone)}
-              >
-                <MessageCircle className="w-5 h-5 mr-3" />
-                {item.label}
-              </Button>
-            ))}
-          </div>
-
-          <p className="text-xs text-center text-muted-foreground mt-6">Te responderemos lo más pronto posible</p>
+        <div className="flex flex-col gap-3 px-7 py-6">
+          {WHATSAPP_LINES.map((line) => (
+            <a
+              key={line.id}
+              href={whatsAppHref(line.phone, detail.message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="group flex items-center justify-between gap-4 border border-ink/12 px-4 py-4 transition-colors hover:border-forest hover:bg-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+            >
+              <span>
+                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-earth transition-colors group-hover:text-gold">
+                  {line.label}
+                </span>
+                <span className="mt-1 block font-serif text-[1.7rem] leading-none text-ink transition-colors group-hover:text-linen">
+                  {line.display}
+                </span>
+              </span>
+              <ArrowUpRight className="size-4 shrink-0 text-ink/50 transition-colors group-hover:text-gold" />
+            </a>
+          ))}
         </div>
       </DialogContent>
     </Dialog>

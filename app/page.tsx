@@ -1,27 +1,42 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { AboutSection } from "@/components/about-section"
+import { Pillars } from "@/components/pillars"
 import { ProductsSection } from "@/components/products-section"
-import { WhyNaturalSection } from "@/components/why-natural-section"
-import { HowToBuySection } from "@/components/how-to-buy-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
-import { FAQSection } from "@/components/faq-section"
+import { RitualSection } from "@/components/ritual-section"
+import { OriginSection } from "@/components/origin-section"
+import { KitSection } from "@/components/kit-section"
+import { PurchaseSection } from "@/components/purchase-section"
 import { Footer } from "@/components/footer"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "UAY · Sabiduría Ancestral",
+  description:
+    "Cosmética consciente en Colombia. Aceite de Cacay 100% puro y Protector Solar Mineral FPS 70, seguro para los arrecifes.",
+  sameAs: [
+    "https://www.instagram.com/uay_sabiduria_ancestral/",
+    "https://beacons.ai/uay_sabiduria_ancestral",
+  ],
+}
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-blanco-marfil">
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
-      <Hero />
-      <AboutSection />
-      <ProductsSection />
-      <WhyNaturalSection />
-      <HowToBuySection />
-      <TestimonialsSection />
-      <FAQSection />
+      <main>
+        <Hero />
+        <Pillars />
+        <ProductsSection />
+        <RitualSection />
+        <OriginSection />
+        <KitSection />
+        <PurchaseSection />
+      </main>
       <Footer />
       <WhatsAppModal />
-    </main>
+    </>
   )
 }
