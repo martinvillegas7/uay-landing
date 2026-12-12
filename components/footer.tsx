@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { BEACONS_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_LINES, messages, navLinks, whatsAppHref } from "@/lib/catalog"
+import { BEACONS_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, messages, navLinks, whatsAppHref } from "@/lib/catalog"
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -40,28 +40,17 @@ export function Footer() {
 
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold">Escribir</p>
-            <ul className="mt-5">
-              {WHATSAPP_LINES.map((line) => (
-                <li key={line.id} className="border-b border-white/15">
-                  <a
-                    href={whatsAppHref(line.phone, messages.order)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 py-4"
-                  >
-                    <span>
-                      <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-gold">
-                        {line.label}
-                      </span>
-                      <span className="mt-1 block text-sm text-linen">{line.full}</span>
-                    </span>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-linen/60 transition-colors group-hover:text-gold">
-                      Escribir
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <a
+              href={whatsAppHref(messages.order)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-5 flex items-center justify-between gap-4 border-b border-white/15 py-4"
+            >
+              <span className="text-sm text-linen">{WHATSAPP_DISPLAY}</span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-linen/60 transition-colors group-hover:text-gold">
+                Escribir
+              </span>
+            </a>
 
             <div className="mt-6 flex flex-col gap-2 text-sm">
               <a

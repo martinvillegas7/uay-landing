@@ -67,7 +67,7 @@ export function OriginSection() {
               nuestro planeta. Una declaración de amor a tu piel y al océano.
             </p>
             <div className="mt-8">
-              <WhatsAppButton message={messages.solar} context="Pedido · Protector Solar Mineral FPS 70" variant="light">
+              <WhatsAppButton message={messages.solar} variant="light">
                 Pedir el protector
               </WhatsAppButton>
             </div>

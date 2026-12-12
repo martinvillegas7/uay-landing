@@ -1,12 +1,9 @@
-"use client"
-
 import type { ReactNode } from "react"
-import { openWhatsApp } from "@/lib/catalog"
+import { whatsAppHref } from "@/lib/catalog"
 import { cn } from "@/lib/utils"
 
 type WhatsAppButtonProps = {
   message: string
-  context: string
   children: ReactNode
   className?: string
   variant?: "solid" | "line" | "light"
@@ -22,19 +19,18 @@ const variants = {
 
 export function WhatsAppButton({
   message,
-  context,
   children,
   className,
   variant = "solid",
 }: WhatsAppButtonProps) {
   return (
-    <button
-      type="button"
+    <a
+      href={whatsAppHref(message)}
+      target="_blank"
+      rel="noopener noreferrer"
       className={cn(variants[variant], "cursor-pointer whitespace-nowrap", className)}
-      aria-haspopup="dialog"
-      onClick={() => openWhatsApp({ message, context })}
     >
       {children}
-    </button>
+    </a>
   )
 }

@@ -29,7 +29,7 @@ export function PurchaseSection() {
             Colombia.
           </p>
           <div className="mt-8">
-            <WhatsAppButton message={messages.advice} context="Asesoría personalizada">
+            <WhatsAppButton message={messages.advice}>
               Escribir por WhatsApp
             </WhatsAppButton>
           </div>

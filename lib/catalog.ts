@@ -1,38 +1,12 @@
-export const WHATSAPP_LINES = [
-  {
-    id: "linea-1",
-    label: "Línea de atención 1",
-    display: "310 504 6813",
-    full: "+57 310 504 6813",
-    phone: "573105046813",
-  },
-  {
-    id: "linea-2",
-    label: "Línea de atención 2",
-    display: "311 321 8772",
-    full: "+57 311 321 8772",
-    phone: "573113218772",
-  },
-] as const
+export const WHATSAPP_PHONE = "573113218772"
+export const WHATSAPP_DISPLAY = "+57 311 321 8772"
 
 export const INSTAGRAM_URL = "https://www.instagram.com/uay_sabiduria_ancestral/"
 export const INSTAGRAM_HANDLE = "@uay_sabiduria_ancestral"
 export const BEACONS_URL = "https://beacons.ai/uay_sabiduria_ancestral"
 
-export type WhatsAppDetail = {
-  message: string
-  context: string
-}
-
-export const WHATSAPP_EVENT = "uay:open-whatsapp"
-
-export function openWhatsApp(detail: WhatsAppDetail) {
-  if (typeof window === "undefined") return
-  window.dispatchEvent(new CustomEvent<WhatsAppDetail>(WHATSAPP_EVENT, { detail }))
-}
-
-export function whatsAppHref(phone: string, message: string) {
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+export function whatsAppHref(message: string) {
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`
 }
 
 export const messages = {
@@ -98,7 +72,6 @@ export const products = [
       ["Formato", "25 ml"],
     ],
     message: messages.aceite,
-    context: "Pedido · Aceite de Cacay 100% Puro",
   },
   {
     id: "protector-solar",
@@ -122,7 +95,6 @@ export const products = [
       ["Formato", "50 ml"],
     ],
     message: messages.solar,
-    context: "Pedido · Protector Solar Mineral FPS 70",
   },
 ] as const
 
@@ -178,7 +150,7 @@ export const purchaseSteps = [
   {
     num: "01",
     title: "Escríbenos",
-    text: "Elige una línea de WhatsApp y cuéntanos qué necesita tu piel, o pide directo el esencial que ya conoces.",
+    text: "Escríbenos por WhatsApp y cuéntanos qué necesita tu piel, o pide directo el esencial que ya conoces.",
   },
   {
     num: "02",

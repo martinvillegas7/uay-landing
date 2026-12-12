@@ -76,7 +76,7 @@ export function ProductsSection() {
                   </dl>
 
                   <div className="mt-8">
-                    <WhatsAppButton message={product.message} context={product.context}>
+                    <WhatsAppButton message={product.message}>
                       Pedir por WhatsApp
                     </WhatsAppButton>
                   </div>
@@ -90,7 +90,7 @@ export function ProductsSection() {
           Si todavía no eliges, te leemos con calma.
         </p>
         <div className="mt-4">
-          <WhatsAppButton message={messages.advice} context="Asesoría personalizada" variant="line">
+          <WhatsAppButton message={messages.advice} variant="line">
             Asesoría por WhatsApp
           </WhatsAppButton>
         </div>

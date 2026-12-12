@@ -55,7 +55,7 @@ export function KitSection() {
           </div>
 
           <div className="mt-8">
-            <WhatsAppButton message={messages.kit} context="Kit UAY · El ritual completo">
+            <WhatsAppButton message={messages.kit}>
               Pedir el ritual
             </WhatsAppButton>
           </div>
