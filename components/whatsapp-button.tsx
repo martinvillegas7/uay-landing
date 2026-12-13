@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 
 type WhatsAppButtonProps = {
   message: string
+  phone?: string
   children: ReactNode
   className?: string
   variant?: "solid" | "line" | "light"
@@ -19,13 +20,14 @@ const variants = {
 
 export function WhatsAppButton({
   message,
+  phone,
   children,
   className,
   variant = "solid",
 }: WhatsAppButtonProps) {
   return (
     <a
-      href={whatsAppHref(message)}
+      href={whatsAppHref(message, phone)}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(variants[variant], "cursor-pointer whitespace-nowrap", className)}

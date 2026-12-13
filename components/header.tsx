@@ -3,10 +3,20 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Menu, X } from "lucide-react"
-import { messages, navLinks } from "@/lib/catalog"
+import { navLinks } from "@/lib/catalog"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
-export function Header() {
+export function Header({
+  announcementHighlight,
+  announcementRest,
+  orderMessage,
+  phone,
+}: {
+  announcementHighlight: string
+  announcementRest: string
+  orderMessage: string
+  phone: string
+}) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -20,7 +30,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 bg-white">
       <div className="border-b border-ink/10 bg-linen">
         <p className="px-4 py-2 text-center text-[10px] leading-relaxed font-medium uppercase tracking-[0.16em] text-forest/80 sm:text-[11px] sm:tracking-[0.22em]">
-          Envíos a toda Colombia <span className="px-1.5 text-gold">·</span> Asesoría personalizada por WhatsApp
+          {announcementHighlight} <span className="px-1.5 text-gold">·</span> {announcementRest}
         </p>
       </div>
 
@@ -50,7 +60,7 @@ export function Header() {
           </nav>
 
           <div className="hidden lg:block">
-            <WhatsAppButton message={messages.order}>
+            <WhatsAppButton message={orderMessage} phone={phone}>
               Pedir por WhatsApp
             </WhatsAppButton>
           </div>
@@ -88,7 +98,7 @@ export function Header() {
             ))}
           </ul>
           <div className="pt-6">
-            <WhatsAppButton message={messages.order} className="w-full">
+            <WhatsAppButton message={orderMessage} phone={phone} className="w-full">
               Pedir por WhatsApp
             </WhatsAppButton>
           </div>
