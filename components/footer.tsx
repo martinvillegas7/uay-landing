@@ -11,7 +11,7 @@ export function Footer({ content }: { content: SiteContent }) {
       <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div className="grid gap-14 lg:grid-cols-[1.3fr_0.8fr_1.1fr] lg:gap-12">
           <div>
-            <Image src="/images/logo-gold.png" alt="UAY Sabiduría Ancestral" width={700} height={700} className="h-24 w-24" />
+            <Image src="/images/logo-gold.png" alt="UAY Sabiduría Ancestral" width={700} height={700} sizes="96px" className="h-24 w-24" />
             <p className="mt-6 max-w-sm font-serif text-3xl leading-snug text-linen">
               {content.footer.tagline} <span className="text-gold italic">{content.footer.taglineAccent}</span>
             </p>
@@ -23,7 +23,7 @@ export function Footer({ content }: { content: SiteContent }) {
             <ul className="mt-5 space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-sm text-linen/85 transition-colors hover:text-gold">
+                  <a href={link.href} className="text-sm text-linen/85 transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
                     {link.name}
                   </a>
                 </li>

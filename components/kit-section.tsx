@@ -10,7 +10,7 @@ export function KitSection({ kit, phone }: { kit: KitContent; phone: string }) {
         <figure className="relative min-h-[420px] lg:min-h-[720px]">
           <FillImage
             src={kit.image}
-            alt={kit.imageAlt}
+            alt={kit.imageAlt || "Kit UAY: protector solar mineral y aceite de cacay"}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-[center_45%]"
           />

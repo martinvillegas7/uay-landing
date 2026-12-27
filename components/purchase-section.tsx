@@ -25,10 +25,10 @@ export function PurchaseSection({
             {howToBuy.steps.map((step) => (
               <li key={step.num + step.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-ink/10 py-5">
                 <span className="pt-1 text-[11px] font-medium tracking-[0.18em] text-gold">{step.num}</span>
-                <span>
-                  <span className="block font-serif text-2xl text-ink">{step.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-ink/70">{step.text}</span>
-                </span>
+                <div>
+                  <h3 className="font-serif text-2xl text-ink">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/70">{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>

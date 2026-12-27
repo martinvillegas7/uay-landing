@@ -44,7 +44,7 @@ export function ProductsSection({
                   <div className="relative aspect-[4/5] overflow-hidden bg-white sm:aspect-[5/4]">
                     <FillImage
                       src={product.image}
-                      alt={product.imageAlt}
+                      alt={product.imageAlt || `${product.name} de UAY Sabiduría Ancestral`}
                       sizes="(min-width: 1024px) 46vw, 100vw"
                       className="object-cover"
                     />

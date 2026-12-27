@@ -44,7 +44,7 @@ export function Hero({ hero, phone }: { hero: HeroContent; phone: string }) {
             <div className="relative aspect-[4/5] overflow-hidden bg-stone sm:aspect-[5/4] lg:aspect-[6/5]">
               <FillImage
                 src={hero.image}
-                alt={hero.imageAlt}
+                alt={hero.imageAlt || "Aceite de Cacay UAY en frasco ámbar con gotero y su caja verde de folio dorado."}
                 priority
                 sizes="(min-width: 1024px) 58vw, 100vw"
                 className="object-cover object-[center_35%]"
