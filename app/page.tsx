@@ -9,7 +9,7 @@ import { KitSection } from "@/components/kit-section"
 import { PurchaseSection } from "@/components/purchase-section"
 import { Footer } from "@/components/footer"
 import { getProducts, getSiteContent } from "@/lib/store-data"
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE } from "@/lib/site"
+import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE } from "@/lib/site"
 import { buildStructuredData, serializeJsonLd } from "@/lib/structured-data"
 
 export const revalidate = 60
@@ -25,13 +25,11 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: SITE_LOCALE,
     type: "website",
-    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [OG_IMAGE.url],
   },
 }
 

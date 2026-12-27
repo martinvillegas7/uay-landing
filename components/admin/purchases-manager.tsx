@@ -206,7 +206,6 @@ export default function PurchasesManager({
     }
     const t = setTimeout(() => fetchPurchases(filters), 300);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters]);
 
   const applyPurchase = (data: PurchaseResponse) => {
@@ -391,13 +390,16 @@ function PurchaseDetailModal({
   onVoid: () => void;
   onSaved: (data: PurchaseResponse) => void;
 }) {
-  const [notes, setNotes] = useState("");
-  const [invoiceNumber, setInvoiceNumber] = useState("");
+  const purchaseKey = purchase ? `${purchase.id}:${purchase.notes ?? ""}:${purchase.invoiceNumber ?? ""}` : "";
+  const [notes, setNotes] = useState(purchase?.notes ?? "");
+  const [invoiceNumber, setInvoiceNumber] = useState(purchase?.invoiceNumber ?? "");
   const [saving, setSaving] = useState(false);
-  useEffect(() => {
+  const [syncedPurchaseKey, setSyncedPurchaseKey] = useState(purchaseKey);
+  if (purchaseKey !== syncedPurchaseKey) {
+    setSyncedPurchaseKey(purchaseKey);
     setNotes(purchase?.notes ?? "");
     setInvoiceNumber(purchase?.invoiceNumber ?? "");
-  }, [purchase?.id, purchase?.notes, purchase?.invoiceNumber]);
+  }
 
   if (!purchase) return null;
 
@@ -526,16 +528,17 @@ function PurchaseFormModal({
   const [invoice, setInvoice] = useState<Invoice>(null);
   const [lines, setLines] = useState<Line[]>([newLine()]);
   const [saving, setSaving] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
   const byId = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 
-  useEffect(() => {
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setForm(blank());
       setInvoice(null);
       setLines([newLine()]);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }
 
   const added = new Map<string, number>();
   for (const l of lines) if (l.productId) added.set(l.productId, (added.get(l.productId) ?? 0) + toInt(l.quantity));

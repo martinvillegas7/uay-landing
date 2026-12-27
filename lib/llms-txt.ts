@@ -55,6 +55,16 @@ Instagram: @${instagramHandle} (${content.general.instagramUrl}).
 Beacons: ${content.general.beaconsUrl}.
 
 No hay otras líneas de producto activas en esta web. El catálogo público se limita a los esenciales y al Kit UAY.
+No hay Lip Care ni otras referencias de producto en el catálogo público.
+
+## Identidad
+
+- Marca: UAY – Sabiduría Ancestral.
+- Origen: Medellín, Antioquia, Colombia.
+- Área de servicio: toda Colombia.
+- Propuesta: menos pasos, más intención. Un ritual de día y noche.
+- Pedido y asesoría: un solo WhatsApp, ${phone}.
+- No hay tienda con carrito: el pedido se confirma por WhatsApp.
 
 ## Productos activos
 
@@ -83,6 +93,7 @@ ${kitIncludes}
 
 - Envíos a toda Colombia. Costo y tiempo se confirman por WhatsApp según la ciudad.
 - Pagos: transferencia, Nequi, Daviplata y contra entrega en ciudades seleccionadas.
+- No hay en esta web una tarifa fija de envío ni una política publicada de devoluciones. Esos detalles se confirman por WhatsApp al hacer el pedido.
 
 ## Preguntas frecuentes
 
@@ -97,5 +108,12 @@ ${faq}
 - [Catálogo](${SITE_URL}/#productos): Aceite de Cacay y Protector Solar Mineral FPS 70.
 - [Kit UAY](${SITE_URL}/#kit): ritual completo de día y noche.
 - [Preguntas frecuentes](${SITE_URL}/#faq): uso, envíos y pagos.
+
+## Recursos para buscadores
+
+- [Sitemap](${SITE_URL}/sitemap.xml)
+- [Robots](${SITE_URL}/robots.txt)
+- [llms.txt](${SITE_URL}/llms.txt)
+- Imagen para compartir: ${SITE_URL}/opengraph-image.jpg (1200×630).
 `
 }

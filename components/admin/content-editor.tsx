@@ -29,6 +29,24 @@ function moveItem<T>(arr: T[], from: number, to: number): T[] {
   return next;
 }
 
+function SaveBar({
+  contentKey,
+  saving,
+  onSave,
+}: {
+  contentKey: SiteContentKey;
+  saving: string | null;
+  onSave: (key: SiteContentKey) => void;
+}) {
+  return (
+    <div className="flex justify-end pt-2">
+      <Button onClick={() => onSave(contentKey)} disabled={saving !== null} className="min-w-[170px]">
+        {saving === contentKey ? "Guardando..." : "Guardar y publicar"}
+      </Button>
+    </div>
+  );
+}
+
 function ItemActions({ idx, total, onMove, onDelete }: { idx: number; total: number; onMove: (to: number) => void; onDelete: () => void }) {
   return (
     <div className="flex gap-1">
@@ -68,14 +86,6 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
       setSaving(null);
     }
   };
-
-  const SaveBar = ({ contentKey }: { contentKey: SiteContentKey }) => (
-    <div className="flex justify-end pt-2">
-      <Button onClick={() => save(contentKey)} disabled={saving !== null} className="min-w-[170px]">
-        {saving === contentKey ? "Guardando..." : "Guardar y publicar"}
-      </Button>
-    </div>
-  );
 
   const g = c.general;
 
@@ -147,7 +157,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
               <TextArea value={g.essentialsIntro} onChange={(e) => patch("general", { essentialsIntro: e.target.value })} />
             </Field>
           </div>
-          <SaveBar contentKey="general" />
+          <SaveBar saving={saving} onSave={save} contentKey="general" />
         </Card>
       )}
 
@@ -206,7 +216,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           <Field label="Texto alternativo de la foto superpuesta">
             <TextInput value={c.hero.insetImageAlt} onChange={(e) => patch("hero", { insetImageAlt: e.target.value })} />
           </Field>
-          <SaveBar contentKey="hero" />
+          <SaveBar saving={saving} onSave={save} contentKey="hero" />
         </Card>
       )}
 
@@ -234,7 +244,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           <button type="button" onClick={() => patch("pillars", { items: [...c.pillars.items, { num: "0" + (c.pillars.items.length + 1), title: "", text: "" }] })} className="inline-flex items-center gap-1 text-[13px] font-bold text-taupe hover:text-forest">
             <Plus size={14} /> Agregar pilar
           </button>
-          <SaveBar contentKey="pillars" />
+          <SaveBar saving={saving} onSave={save} contentKey="pillars" />
         </Card>
       )}
 
@@ -277,7 +287,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           <Field label="Texto alternativo">
             <TextInput value={c.ritual.imageAlt} onChange={(e) => patch("ritual", { imageAlt: e.target.value })} />
           </Field>
-          <SaveBar contentKey="ritual" />
+          <SaveBar saving={saving} onSave={save} contentKey="ritual" />
         </Card>
       )}
 
@@ -332,7 +342,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           <Field label="Texto alternativo">
             <TextInput value={c.origin.reefImageAlt} onChange={(e) => patch("origin", { reefImageAlt: e.target.value })} />
           </Field>
-          <SaveBar contentKey="origin" />
+          <SaveBar saving={saving} onSave={save} contentKey="origin" />
         </Card>
       )}
 
@@ -390,7 +400,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           <Field label="Texto alternativo">
             <TextInput value={c.kit.imageAlt} onChange={(e) => patch("kit", { imageAlt: e.target.value })} />
           </Field>
-          <SaveBar contentKey="kit" />
+          <SaveBar saving={saving} onSave={save} contentKey="kit" />
         </Card>
       )}
 
@@ -445,7 +455,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           >
             <Plus size={14} /> Agregar paso
           </button>
-          <SaveBar contentKey="how_to_buy" />
+          <SaveBar saving={saving} onSave={save} contentKey="how_to_buy" />
         </Card>
       )}
 
@@ -477,7 +487,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
           <button type="button" onClick={() => patch("faq", { items: [...c.faq.items, { question: "", answer: "" }] })} className="inline-flex items-center gap-1 text-[13px] font-bold text-taupe hover:text-forest">
             <Plus size={14} /> Agregar pregunta
           </button>
-          <SaveBar contentKey="faq" />
+          <SaveBar saving={saving} onSave={save} contentKey="faq" />
         </Card>
       )}
 
@@ -511,7 +521,7 @@ export default function ContentEditor({ initial }: { initial: SiteContent }) {
               <TextInput value={c.footer.beaconsLabel} onChange={(e) => patch("footer", { beaconsLabel: e.target.value })} />
             </Field>
           </div>
-          <SaveBar contentKey="footer" />
+          <SaveBar saving={saving} onSave={save} contentKey="footer" />
         </Card>
       )}
     </div>
