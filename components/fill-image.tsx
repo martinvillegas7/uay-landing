@@ -17,7 +17,27 @@ export function FillImage({
 }) {
   if (!src) return null;
   if (!canOptimizeImage(src)) {
-    return <img src={src} alt={alt} className={cn("absolute inset-0 h-full w-full", className)} />;
+    return (
+      <img
+        src={src}
+        alt={alt}
+        sizes={sizes}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        className={cn("absolute inset-0 h-full w-full", className)}
+      />
+    );
   }
-  return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={className} />;
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      fetchPriority={priority ? "high" : undefined}
+      className={className}
+    />
+  );
 }

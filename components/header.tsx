@@ -42,7 +42,7 @@ export function Header({
               alt="UAY Sabiduría Ancestral"
               width={700}
               height={700}
-              priority
+              sizes="56px"
               className="h-12 w-12 lg:h-14 lg:w-14"
             />
           </a>
@@ -52,7 +52,7 @@ export function Header({
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors hover:text-forest"
+                className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75 transition-colors hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
               >
                 {link.name}
               </a>

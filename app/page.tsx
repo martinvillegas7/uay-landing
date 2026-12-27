@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { Pillars } from "@/components/pillars"
@@ -8,30 +9,49 @@ import { KitSection } from "@/components/kit-section"
 import { PurchaseSection } from "@/components/purchase-section"
 import { Footer } from "@/components/footer"
 import { getProducts, getSiteContent } from "@/lib/store-data"
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE } from "@/lib/site"
+import { buildStructuredData, serializeJsonLd } from "@/lib/structured-data"
 
 export const revalidate = 60
 
+export const metadata: Metadata = {
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: SITE_LOCALE,
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+}
+
 export default async function Home() {
   const [products, content] = await Promise.all([getProducts(), getSiteContent()])
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "UAY · Sabiduría Ancestral",
-    description:
-      "Cosmética consciente en Colombia. Aceite de Cacay 100% puro y Protector Solar Mineral FPS 70, seguro para los arrecifes.",
-    sameAs: [content.general.instagramUrl, content.general.beaconsUrl],
-  }
+  const jsonLd = buildStructuredData(products, content)
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <Header
         announcementHighlight={content.general.announcementHighlight}
         announcementRest={content.general.announcementRest}
         orderMessage={content.general.orderMessage}
         phone={content.general.whatsappNumber}
       />
-      <main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero hero={content.hero} phone={content.general.whatsappNumber} />
         <Pillars items={content.pillars.items} />
         <ProductsSection

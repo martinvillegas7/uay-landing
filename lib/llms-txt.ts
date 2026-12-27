@@ -1,0 +1,101 @@
+import { WHATSAPP_DISPLAY, WHATSAPP_PHONE } from "@/lib/catalog"
+import { formatCOP } from "@/lib/format"
+import { isLipCareProduct, SITE_NAME, SITE_URL } from "@/lib/site"
+import type { SiteContent, StoreProduct } from "@/lib/types"
+
+function publicProducts(products: StoreProduct[]): StoreProduct[] {
+  return products.filter((product) => product.isVisible && !isLipCareProduct(product))
+}
+
+function productBlock(product: StoreProduct): string {
+  const specs = product.specs.map((spec) => `  - ${spec.label}: ${spec.value}`).join("\n")
+  const availability = !product.isAvailable || product.stock <= 0 ? "Agotado" : "Disponible"
+  return [
+    `### ${product.name}`,
+    "",
+    `- Precio: ${formatCOP(product.price)} COP`,
+    `- Formato: ${product.size || "No especificado"}`,
+    `- Disponibilidad: ${availability}`,
+    `- Resumen: ${product.paragraph ?? product.eyebrow}`,
+    product.note ? `- Nota: ${product.note}` : null,
+    specs ? `- Ficha:\n${specs}` : null,
+    `- Pedido: ${SITE_URL}/#productos`,
+  ]
+    .filter(Boolean)
+    .join("\n")
+}
+
+export function buildLlmsTxt(products: StoreProduct[], content: SiteContent): string {
+  const catalog = publicProducts(products)
+  const phone = content.general.whatsappDisplay || WHATSAPP_DISPLAY
+  const phoneDigits = (content.general.whatsappNumber || WHATSAPP_PHONE).replace(/\D/g, "") || WHATSAPP_PHONE
+  const instagramHandle = content.general.instagramHandle.replace(/^@/, "")
+  const kit = content.kit
+  const faq = content.faq.items
+    .map((item) => `### ${item.question}\n\n${item.answer}`)
+    .join("\n\n")
+
+  const productSections = catalog.map(productBlock).join("\n\n")
+  const kitIncludes = kit.includes
+    .map((item) => `- ${item.name} (${item.when}): ${formatCOP(item.price)} COP`)
+    .join("\n")
+
+  return `# ${SITE_NAME}
+
+> Cosmética consciente en Colombia, con origen en Medellín y envíos a todo el país. Ritual de día y noche: Protector Solar Mineral FPS 70 y Aceite de Cacay 100% puro. Pedidos y asesoría por WhatsApp.
+
+Base URL: ${SITE_URL}/
+
+UAY – Sabiduría Ancestral formula un ritual simple de cuidado facial. El protector mineral cierra la mañana. El aceite de cacay cierra la noche. El Kit UAY reúne ambos esenciales.
+
+Idioma: español de Colombia (es-CO).
+Moneda: peso colombiano (COP).
+Canal único de pedido: WhatsApp ${phone} (https://wa.me/${phoneDigits}).
+Instagram: @${instagramHandle} (${content.general.instagramUrl}).
+Beacons: ${content.general.beaconsUrl}.
+
+No hay otras líneas de producto activas en esta web. El catálogo público se limita a los esenciales y al Kit UAY.
+
+## Productos activos
+
+${productSections}
+
+### Kit UAY
+
+- Precio: ${formatCOP(kit.price)} COP
+- Qué incluye:
+${kitIncludes}
+- Resumen: ${kit.description}
+- Pedido: ${SITE_URL}/#kit
+
+## Ingredientes clave y beneficios
+
+- Aceite de Cacay 100% puro, prensado en frío. Retinol natural (vitamina A), vitaminas E y F (omega 3 y 6). Regenerador, no comedogénico, equilibra pH y sebo.
+- Protector Solar Mineral FPS 70. Filtros 100% minerales non-nano: óxido de zinc y dióxido de titanio. Amplio espectro UVA + UVB. Enriquecido con vitamina E, rosa mosqueta y manteca de karité.
+- Compromiso con los arrecifes: libre de oxibenzona y octinoxato, biodegradable, pensado para no dañar el coral.
+
+## Modo de uso
+
+- Día: Protector Solar Mineral FPS 70 como último paso de la mañana. Reaplicar cada 2 o 3 horas si hay exposición al sol.
+- Noche: unas gotas de Aceite de Cacay sobre el rostro limpio, con movimientos suaves.
+
+## Envíos y pagos
+
+- Envíos a toda Colombia. Costo y tiempo se confirman por WhatsApp según la ciudad.
+- Pagos: transferencia, Nequi, Daviplata y contra entrega en ciudades seleccionadas.
+
+## Preguntas frecuentes
+
+${faq}
+
+## Canales oficiales
+
+- [Sitio oficial](${SITE_URL}/): landing con catálogo, ritual, origen y FAQ.
+- [WhatsApp](https://wa.me/${phoneDigits}): pedidos y asesoría, ${phone}.
+- [Instagram](${content.general.instagramUrl}): @${instagramHandle}.
+- [Beacons](${content.general.beaconsUrl}): enlaces oficiales de la marca.
+- [Catálogo](${SITE_URL}/#productos): Aceite de Cacay y Protector Solar Mineral FPS 70.
+- [Kit UAY](${SITE_URL}/#kit): ritual completo de día y noche.
+- [Preguntas frecuentes](${SITE_URL}/#faq): uso, envíos y pagos.
+`
+}

@@ -32,7 +32,7 @@ export function OriginSection({ origin, phone }: { origin: OriginContent; phone:
         <div className="absolute inset-0 bg-gradient-to-r from-forest/80 via-forest/45 to-forest/10" />
         <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1200px] items-end px-5 py-14 sm:px-8 lg:min-h-[680px] lg:items-center lg:px-10 lg:py-20">
           <div className="max-w-xl text-linen">
-            <Image src="/images/logo-white.png" alt="" width={700} height={700} className="mb-6 h-16 w-16" />
+            <Image src="/images/logo-white.png" alt="" width={700} height={700} sizes="64px" className="mb-6 h-16 w-16" />
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-gold">{origin.reefEyebrow}</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1.02] font-medium tracking-[-0.03em] sm:text-5xl lg:text-6xl">
               {origin.reefTitle} <span className="italic">{origin.reefTitleAccent}</span>
