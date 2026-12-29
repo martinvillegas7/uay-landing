@@ -29,6 +29,10 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Google Search Console
+
+Para verificar el sitio en Google Search Console, define `GOOGLE_SITE_VERIFICATION` en las variables de entorno de Vercel (o en `.env.local` en desarrollo). El valor es el token que entrega Search Console, sin el prefijo `google-site-verification=`. Si la variable no está definida, no se publica la etiqueta `<meta name="google-site-verification">`.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

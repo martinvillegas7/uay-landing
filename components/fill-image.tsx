@@ -18,6 +18,8 @@ export function FillImage({
   if (!src) return null;
   if (!canOptimizeImage(src)) {
     return (
+      // External URLs outside next/image remotePatterns cannot be optimized.
+      // eslint-disable-next-line @next/next/no-img-element
       <img
         src={src}
         alt={alt}

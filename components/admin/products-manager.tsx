@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -314,11 +314,13 @@ function StockInput({
   onCommit: (n: number) => Promise<void> | void;
 }) {
   const [draft, setDraft] = useState(String(stock));
+  const [syncedStock, setSyncedStock] = useState(stock);
   const skipBlur = useRef(false);
 
-  useEffect(() => {
+  if (stock !== syncedStock) {
+    setSyncedStock(stock);
     setDraft(String(stock));
-  }, [stock]);
+  }
 
   const commit = () => {
     const t = draft.trim();

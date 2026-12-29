@@ -1,6 +1,6 @@
 import { WHATSAPP_DISPLAY, WHATSAPP_PHONE } from "@/lib/catalog"
 import { isSoldOut } from "@/lib/format"
-import { absoluteUrl, isLipCareProduct, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import { absoluteUrl, isLipCareProduct, OG_IMAGE, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_NAME, SITE_URL } from "@/lib/site"
 import type { SiteContent, StoreProduct } from "@/lib/types"
 
 const ORG_ID = `${SITE_URL}/#organization`
@@ -17,6 +17,7 @@ function productOffer(price: number, url: string, available: boolean) {
     priceCurrency: "COP",
     price: String(Math.round(price)),
     availability: available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    itemCondition: "https://schema.org/NewCondition",
     url,
     seller: { "@id": ORG_ID },
     areaServed: {
@@ -88,8 +89,15 @@ export function buildStructuredData(products: StoreProduct[], content: SiteConte
         alternateName: ["UAY", "UAY · Sabiduría Ancestral", "UAY Sabiduría Ancestral"],
         url: SITE_URL,
         logo: absoluteUrl("/images/logo-dark.png"),
-        image: absoluteUrl("/images/uay-real-aceite-caja.jpg"),
+        image: [absoluteUrl(OG_IMAGE.url), absoluteUrl("/images/uay-real-aceite-caja.jpg")],
         description: SITE_DESCRIPTION,
+        slogan: "Menos pasos. Más intención.",
+        knowsAbout: [
+          "Aceite de Cacay",
+          "Protector Solar Mineral FPS 70",
+          "Cosmética consciente",
+          "Cuidado facial",
+        ],
         brand: { "@id": BRAND_ID },
         areaServed: {
           "@type": "Country",

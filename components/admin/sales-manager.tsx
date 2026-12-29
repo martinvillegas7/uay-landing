@@ -123,7 +123,6 @@ export default function SalesManager({
     }
     const t = setTimeout(() => fetchSales(filters), 300);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters]);
 
   const applySale = (data: SaleResponse) => {
@@ -365,11 +364,14 @@ function SaleDetailModal({
   onStatus: (s: SaleStatus) => void;
   onSaved: (data: SaleResponse) => void;
 }) {
-  const [notes, setNotes] = useState("");
+  const saleKey = sale ? `${sale.id}:${sale.notes ?? ""}` : "";
+  const [notes, setNotes] = useState(sale?.notes ?? "");
   const [saving, setSaving] = useState(false);
-  useEffect(() => {
+  const [syncedSaleKey, setSyncedSaleKey] = useState(saleKey);
+  if (saleKey !== syncedSaleKey) {
+    setSyncedSaleKey(saleKey);
     setNotes(sale?.notes ?? "");
-  }, [sale?.id, sale?.notes]);
+  }
 
   if (!sale) return null;
   const saveNotes = async () => {
@@ -509,14 +511,16 @@ function SaleFormModal({
   const [form, setForm] = useState(blank);
   const [lines, setLines] = useState<Line[]>([newLine()]);
   const [saving, setSaving] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
   const byId = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 
-  useEffect(() => {
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setForm(blank());
       setLines([newLine()]);
     }
-  }, [open]);
+  }
 
   const subtotal = lines.reduce((s, l) => s + toInt(l.quantity) * toInt(l.unitPrice), 0);
   const total = Math.max(0, subtotal + toInt(form.shippingCost) - toInt(form.discount));
