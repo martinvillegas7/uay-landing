@@ -9,6 +9,7 @@ import { KitSection } from "@/components/kit-section"
 import { PurchaseSection } from "@/components/purchase-section"
 import { Footer } from "@/components/footer"
 import { getProducts, getSiteContent } from "@/lib/store-data"
+import { publicCatalogProducts } from "@/lib/product-pages"
 import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE } from "@/lib/site"
 import { buildStructuredData, serializeJsonLd } from "@/lib/structured-data"
 
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const [products, content] = await Promise.all([getProducts(), getSiteContent()])
-  const jsonLd = buildStructuredData(products, content)
+  const catalog = publicCatalogProducts(products)
+  const jsonLd = buildStructuredData(catalog, content)
 
   return (
     <>
@@ -53,7 +55,7 @@ export default async function Home() {
         <Hero hero={content.hero} phone={content.general.whatsappNumber} />
         <Pillars items={content.pillars.items} />
         <ProductsSection
-          products={products}
+          products={catalog}
           phone={content.general.whatsappNumber}
           eyebrow={content.general.essentialsEyebrow}
           title={content.general.essentialsTitle}
