@@ -29,9 +29,9 @@ function product(overrides: Partial<StoreProduct> = {}): StoreProduct {
       "Regenerador celular, 100% natural y no comedogénico. Su retinol vegetal — vitamina A, tres veces más concentrada que en la rosa mosqueta — junto con las vitaminas E y F (omega 3 y 6) estimula colágeno y elastina, atenúa manchas, cicatrices, estrías y líneas de expresión, y aporta luminosidad sin sensación grasa. Equilibra el pH y el sebo: también para piel sensible o con acné.",
     note: null,
     specs: [{ label: "Formato", value: "25 ml" }],
-    whatsappMessage: "Hola UAY, quiero pedir el Aceite de Cacay 100% Puro (25 ml · $85.000 COP).",
+    whatsappMessage: "Hola UAY, quiero pedir el Aceite de Cacay 100% Puro (25 ml · $95.000 COP).",
     whatsappContext: "Pedido · Aceite de Cacay 100% Puro",
-    price: 85000,
+    price: 95000,
     stock: 10,
     lowStockThreshold: 5,
     image: "/images/uay-real-aceite-caja.jpg",
@@ -54,7 +54,7 @@ function solar(overrides: Partial<StoreProduct> = {}): StoreProduct {
     paragraph:
       "Protección de amplio espectro UVA + UVB, FPS 70. Filtros 100% minerales: óxido de zinc y dióxido de titanio non-nano. Textura liviana, toque seco y transparencia inmediata, sin rastro blanco ni acartonado. Enriquecido con vitamina E, rosa mosqueta y manteca de karité.",
     note: "Seguro para los arrecifes. Libre de oxibenzona y octinoxato. Biodegradable.",
-    price: 75000,
+    price: 85000,
     image: "/images/cream-swoosh.jpg",
     images: ["/images/cream-swoosh.jpg"],
     sortOrder: 2,
@@ -69,8 +69,8 @@ const kit: KitContent = {
   description:
     "El protector mineral abre el día. El aceite de cacay cierra la noche. Juntos son un gesto entero: para ti, o para alguien a quien quieras cuidar con calma.",
   includes: [
-    { name: "Protector Solar Mineral", when: "Día · FPS 70 · 50 ml", price: 75000 },
-    { name: "Aceite de Cacay", when: "Noche · 100% puro · 25 ml", price: 85000 },
+    { name: "Protector Solar Mineral", when: "Día · FPS 70 · 50 ml", price: 85000 },
+    { name: "Aceite de Cacay", when: "Noche · 100% puro · 25 ml", price: 95000 },
   ],
   priceLabel: "Los dos esenciales",
   price: 160000,
@@ -131,7 +131,7 @@ describe("public catalog pages", () => {
     const kitNode = kitLd["@graph"][0]
     const kitCrumbs = kitLd["@graph"][1]
     assert.equal(productNode["@type"], "Product")
-    assert.equal(productNode.offers.price, "85000")
+    assert.equal(productNode.offers.price, "95000")
     assert.equal(productNode.offers.url, "https://uay-landing.vercel.app/productos/aceite-cacay")
     assert.equal(productCrumbs["@type"], "BreadcrumbList")
     assert.equal(productCrumbs.itemListElement[2].name, "Aceite de Cacay 100% Puro")

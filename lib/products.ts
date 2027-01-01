@@ -1,5 +1,6 @@
 import type { SpecPair, StoreProduct } from "@/lib/types";
 import { messages } from "@/lib/catalog";
+import { ACEITE_CACAY_PRICE, PROTECTOR_SOLAR_PRICE } from "@/lib/pricing";
 
 export type { Product, StoreProduct } from "@/lib/types";
 
@@ -31,7 +32,7 @@ export const DEFAULT_PRODUCTS: Seed[] = [
     num: "01",
     eyebrow: "100% puro · prensado en frío",
     size: "25 ml",
-    price: 85000,
+    price: ACEITE_CACAY_PRICE,
     stock: 10,
     lowStockThreshold: 5,
     caption: "Aceite de Cacay · 25 ml",
@@ -63,7 +64,7 @@ export const DEFAULT_PRODUCTS: Seed[] = [
     num: "02",
     eyebrow: "FPS 70 · filtros 100% minerales",
     size: "50 ml",
-    price: 75000,
+    price: PROTECTOR_SOLAR_PRICE,
     stock: 10,
     lowStockThreshold: 5,
     caption: "Fig. 02 — Textura mineral",

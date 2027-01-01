@@ -8,7 +8,7 @@ import { OriginSection } from "@/components/origin-section"
 import { KitSection } from "@/components/kit-section"
 import { PurchaseSection } from "@/components/purchase-section"
 import { Footer } from "@/components/footer"
-import { getProducts, getSiteContent } from "@/lib/store-data"
+import { getStorefrontData } from "@/lib/store-data"
 import { publicCatalogProducts } from "@/lib/product-pages"
 import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE } from "@/lib/site"
 import { buildStructuredData, serializeJsonLd } from "@/lib/structured-data"
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  const [products, content] = await Promise.all([getProducts(), getSiteContent()])
+  const { products, content } = await getStorefrontData()
   const catalog = publicCatalogProducts(products)
   const jsonLd = buildStructuredData(catalog, content)
 

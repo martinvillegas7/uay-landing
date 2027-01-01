@@ -6,6 +6,7 @@ import { ensureDatabaseReady } from "@/lib/db/bootstrap";
 import { products, siteContent, stockMovements } from "@/lib/db/schema";
 import { DEFAULT_PRODUCTS } from "@/lib/products";
 import { DEFAULT_SITE_CONTENT } from "@/lib/default-content";
+import { alignStorefrontContent, alignStorefrontProducts } from "@/lib/pricing";
 import type { SiteContent, SiteContentKey, SpecPair, StoreProduct } from "@/lib/types";
 import { SITE_CONTENT_KEYS } from "@/lib/types";
 
@@ -97,6 +98,16 @@ function mergeContent<K extends SiteContentKey>(key: K, value: unknown): SiteCon
   if (!value || typeof value !== "object" || Array.isArray(value)) return def;
   return { ...def, ...(value as object) } as SiteContent[K];
 }
+
+/** Catálogo y copys de la tienda pública, con precios y envío alineados. No escribe en la base. */
+export const getStorefrontData = cache(async (): Promise<{ products: StoreProduct[]; content: SiteContent }> => {
+  const [products, content] = await Promise.all([getProducts(), getSiteContent()]);
+  const alignedProducts = alignStorefrontProducts(products);
+  return {
+    products: alignedProducts,
+    content: alignStorefrontContent(content, alignedProducts),
+  };
+});
 
 /** All site copy, merged over defaults. Never throws. */
 export const getSiteContent = cache(async (): Promise<SiteContent> => {
