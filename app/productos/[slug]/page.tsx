@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { KitSheet, ProductSheet } from "@/components/product-sheet"
-import { getProducts, getSiteContent } from "@/lib/store-data"
+import { getProducts, getStorefrontData } from "@/lib/store-data"
 import {
   KIT_NAME,
   KIT_PATH,
@@ -36,7 +36,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const [products, content] = await Promise.all([getProducts(), getSiteContent()])
+  const { products, content } = await getStorefrontData()
 
   if (slug === KIT_SLUG) {
     const title = productPageTitle(KIT_NAME)
@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductPage({ params }: PageProps) {
   const { slug } = await params
-  const [products, content] = await Promise.all([getProducts(), getSiteContent()])
+  const { products, content } = await getStorefrontData()
   const isKit = slug === KIT_SLUG
   const product = isKit ? null : findPublicProduct(products, slug)
 

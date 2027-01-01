@@ -13,8 +13,8 @@ export function whatsAppHref(message: string, phone: string = WHATSAPP_PHONE) {
 export const messages = {
   order: "Hola UAY, quiero hacer un pedido.",
   advice: "Hola UAY, quiero asesoría personalizada para mi piel.",
-  aceite: "Hola UAY, quiero pedir el Aceite de Cacay 100% Puro (25 ml · $85.000 COP).",
-  solar: "Hola UAY, quiero pedir el Protector Solar Mineral FPS 70 (50 ml · $75.000 COP).",
+  aceite: "Hola UAY, quiero pedir el Aceite de Cacay 100% Puro (25 ml · $95.000 COP).",
+  solar: "Hola UAY, quiero pedir el Protector Solar Mineral FPS 70 (50 ml · $85.000 COP).",
   kit: "Hola UAY, quiero el Kit UAY · El Ritual Completo: Protector Solar Mineral de día y Aceite de Cacay de noche.",
 } as const
 

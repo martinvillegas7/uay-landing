@@ -6,6 +6,15 @@ import {
   WHATSAPP_PHONE,
   messages,
 } from "@/lib/catalog";
+import {
+  ACEITE_CACAY_PRICE,
+  KIT_UAY_PRICE,
+  PROTECTOR_SOLAR_PRICE,
+  SHIPPING_ARRIVAL_TEXT,
+  SHIPPING_FAQ_ANSWER,
+  SHIPPING_PAYMENT_NOTE,
+  SHIPPING_PILLAR_TEXT,
+} from "@/lib/pricing";
 import type { SiteContent } from "@/lib/types";
 
 /**
@@ -71,7 +80,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         num: "04",
         title: "Envíos a toda Colombia",
-        text: "Asesoría personalizada por WhatsApp y envío a cualquier ciudad del país.",
+        text: SHIPPING_PILLAR_TEXT,
       },
     ],
   },
@@ -127,11 +136,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     description:
       "El protector mineral abre el día. El aceite de cacay cierra la noche. Juntos son un gesto entero: para ti, o para alguien a quien quieras cuidar con calma.",
     includes: [
-      { name: "Protector Solar Mineral", when: "Día · FPS 70 · 50 ml", price: 75000 },
-      { name: "Aceite de Cacay", when: "Noche · 100% puro · 25 ml", price: 85000 },
+      { name: "Protector Solar Mineral", when: "Día · FPS 70 · 50 ml", price: PROTECTOR_SOLAR_PRICE },
+      { name: "Aceite de Cacay", when: "Noche · 100% puro · 25 ml", price: ACEITE_CACAY_PRICE },
     ],
     priceLabel: "Los dos esenciales",
-    price: 160000,
+    price: KIT_UAY_PRICE,
     cta: "Pedir el ritual",
     whatsappMessage: messages.kit,
     image: "/images/uay-real-flatlay.jpg",
@@ -161,11 +170,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         num: "04",
         title: "Llega a tu puerta",
-        text: "Enviamos a toda Colombia. Al recibirlo, el ritual cabe en dos gestos: mañana y noche.",
+        text: SHIPPING_ARRIVAL_TEXT,
       },
     ],
     paymentNote:
-      "Pagos por transferencia, Nequi, Daviplata y contra entrega en ciudades seleccionadas. Envíos a toda Colombia.",
+      SHIPPING_PAYMENT_NOTE,
     cta: "Escribir por WhatsApp",
     ctaMessage: messages.advice,
   },
@@ -190,7 +199,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
       {
         question: "¿Hacen envíos a todo Colombia?",
-        answer: "Sí, a todo el país. Cuando confirmas por WhatsApp te indicamos el costo y el tiempo según tu ciudad.",
+        answer: SHIPPING_FAQ_ANSWER,
       },
       {
         question: "¿Cómo puedo pagar?",

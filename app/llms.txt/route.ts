@@ -1,10 +1,10 @@
 import { buildLlmsTxt } from "@/lib/llms-txt"
-import { getProducts, getSiteContent } from "@/lib/store-data"
+import { getStorefrontData } from "@/lib/store-data"
 
 export const revalidate = 60
 
 export async function GET() {
-  const [products, content] = await Promise.all([getProducts(), getSiteContent()])
+  const { products, content } = await getStorefrontData()
   const body = buildLlmsTxt(products, content)
 
   return new Response(body, {

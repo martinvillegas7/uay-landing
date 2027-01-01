@@ -2,10 +2,14 @@ import Link from "next/link"
 import type { KitContent } from "@/lib/types"
 import { formatCOP } from "@/lib/format"
 import { KIT_PATH } from "@/lib/product-pages"
+import { kitSavingsAmount, kitSeparateTotal } from "@/lib/pricing"
 import { FillImage } from "@/components/fill-image"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
 export function KitSection({ kit, phone }: { kit: KitContent; phone: string }) {
+  const separateTotal = kitSeparateTotal(kit)
+  const savings = kitSavingsAmount(kit)
+
   return (
     <section id="kit" className="bg-linen">
       <div className="mx-auto grid max-w-[1280px] lg:grid-cols-2">
@@ -49,6 +53,11 @@ export function KitSection({ kit, phone }: { kit: KitContent; phone: string }) {
               <span className="ml-2 font-sans text-[11px] tracking-[0.14em] text-earth">COP</span>
             </p>
           </div>
+          {savings > 0 ? (
+            <p className="mt-3 text-sm leading-relaxed text-ink/70">
+              Por separado {formatCOP(separateTotal)}. Ahorro {formatCOP(savings)}.
+            </p>
+          ) : null}
 
           <div className="mt-8">
             <WhatsAppButton message={kit.whatsappMessage} phone={phone}>

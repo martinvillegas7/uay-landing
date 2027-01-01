@@ -1,6 +1,7 @@
 import { WHATSAPP_DISPLAY, WHATSAPP_PHONE } from "@/lib/catalog"
 import { formatCOP } from "@/lib/format"
 import { KIT_PATH, productPath, publicCatalogProducts } from "@/lib/product-pages"
+import { kitSavingsAmount, kitSeparateTotal } from "@/lib/pricing"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 import type { SiteContent, StoreProduct } from "@/lib/types"
 
@@ -71,6 +72,8 @@ ${productSections}
 ### Kit UAY
 
 - Precio: ${formatCOP(kit.price)} COP
+- Por separado: ${formatCOP(kitSeparateTotal(kit))} COP
+- Ahorro: ${formatCOP(kitSavingsAmount(kit))} COP
 - Qué incluye:
 ${kitIncludes}
 - Resumen: ${kit.description}
@@ -90,9 +93,9 @@ ${kitIncludes}
 
 ## Envíos y pagos
 
-- Envíos a toda Colombia. Costo y tiempo se confirman por WhatsApp según la ciudad.
+- Envíos a toda Colombia. El costo varía según la zona o ciudad y se confirma por WhatsApp.
 - Pagos: transferencia, Nequi, Daviplata y contra entrega en ciudades seleccionadas.
-- No hay en esta web una tarifa fija de envío ni una política publicada de devoluciones. Esos detalles se confirman por WhatsApp al hacer el pedido.
+- No hay en esta web una tarifa fija de envío. El costo se confirma por WhatsApp al hacer el pedido.
 
 ## Preguntas frecuentes
 
