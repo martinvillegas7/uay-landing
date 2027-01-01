@@ -103,8 +103,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         text: "Con el rostro limpio, pon unas gotas de Aceite de Cacay en las manos y distribúyelas con movimientos suaves. Tómate ese momento solo para ti.",
       },
     ],
-    image: "/images/uay-ritual-aplicacion-rostro-horizontal.jpg",
-    imageAlt: "Mujer aplicándose cuidado facial en la mejilla",
+    image: "/images/uay-ritual-gota-aceite-horizontal.jpg",
+    imageAlt: "Gotero con aceite dorado de cacay sobre la palma de una mano",
     gallery: [
       {
         src: "/images/uay-ritual-gota-aceite.jpg",

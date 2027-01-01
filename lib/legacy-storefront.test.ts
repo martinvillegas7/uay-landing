@@ -106,6 +106,8 @@ describe("legacy storefront refresh", () => {
     assert.equal(refreshed.origin.titleAccent, "todo empieza en una semilla.")
     assert.equal(refreshed.origin.reefTitle, "Días de mar,")
     assert.equal(refreshed.kit.image, "/images/uay-kit-caja-abierta.jpg")
+    assert.equal(refreshed.ritual.image, "/images/uay-ritual-gota-aceite-horizontal.jpg")
+    assert.equal(refreshed.origin.reefImage, "/images/uay-naturaleza-terraza-horizontal.jpg")
     assert.equal(refreshed.general.whatsappNumber, DEFAULT_SITE_CONTENT.general.whatsappNumber)
     assert.equal(refreshed.kit.price, DEFAULT_SITE_CONTENT.kit.price)
     const haystack = JSON.stringify(refreshed).toLowerCase()

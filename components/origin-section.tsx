@@ -28,9 +28,14 @@ export function OriginSection({ origin, phone }: { origin: OriginContent; phone:
       </div>
 
       <div className="relative min-h-[560px] bg-forest lg:min-h-[680px]">
-        <FillImage src={origin.reefImage} alt={origin.reefImageAlt} sizes="100vw" className="object-cover object-[78%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest/80 via-forest/45 to-forest/10" />
-        <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1200px] items-end px-5 py-14 sm:px-8 lg:min-h-[680px] lg:items-center lg:px-10 lg:py-20">
+        <FillImage
+          src={origin.reefImage}
+          alt={origin.reefImageAlt}
+          sizes="100vw"
+          className="object-cover object-[78%_center] lg:object-[32%_center]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/50 to-forest/20 lg:bg-gradient-to-l lg:from-forest/88 lg:via-forest/50 lg:to-transparent" />
+        <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1200px] items-end px-5 py-14 sm:px-8 lg:min-h-[680px] lg:items-center lg:justify-end lg:px-10 lg:py-20">
           <div className="max-w-xl text-linen">
             <Image src="/images/logo-white.png" alt="" width={700} height={700} sizes="64px" className="mb-6 h-16 w-16" />
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-gold">{origin.reefEyebrow}</p>
