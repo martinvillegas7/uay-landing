@@ -86,9 +86,9 @@ export function buildStructuredData(products: StoreProduct[], content: SiteConte
         alternateName: ["UAY", "UAY · Sabiduría Ancestral", "UAY Sabiduría Ancestral"],
         url: SITE_URL,
         logo: absoluteUrl("/images/logo-dark.png"),
-        image: [absoluteUrl(OG_IMAGE.url), absoluteUrl("/images/uay-real-aceite-caja.jpg")],
+        image: [absoluteUrl(OG_IMAGE.url), absoluteUrl("/images/uay-hero-productos-piedra.jpg")],
         description: SITE_DESCRIPTION,
-        slogan: "Menos pasos. Más intención.",
+        slogan: "Vuelve a la raíz.",
         knowsAbout: [
           "Aceite de Cacay",
           "Protector Solar Mineral FPS 70",

@@ -44,10 +44,10 @@ export function Hero({ hero, phone }: { hero: HeroContent; phone: string }) {
             <div className="relative aspect-[4/5] overflow-hidden bg-stone sm:aspect-[5/4] lg:aspect-[6/5]">
               <FillImage
                 src={hero.image}
-                alt={hero.imageAlt || "Aceite de Cacay UAY en frasco ámbar con gotero y su caja verde de folio dorado."}
+                alt={hero.imageAlt || "Aceite de Cacay y Protector Solar Mineral UAY sobre una superficie de piedra natural"}
                 priority
                 sizes="(min-width: 1024px) 58vw, 100vw"
-                className="object-cover object-[center_35%]"
+                className="object-cover object-[center_72%]"
               />
             </div>
 
@@ -57,7 +57,7 @@ export function Hero({ hero, phone }: { hero: HeroContent; phone: string }) {
                   src={hero.insetImage}
                   alt={hero.insetImageAlt}
                   sizes="240px"
-                  className="object-cover object-[center_55%]"
+                  className="object-cover object-center"
                 />
               </div>
             </div>

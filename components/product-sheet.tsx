@@ -2,6 +2,13 @@ import Link from "next/link"
 import type { KitContent, StoreProduct } from "@/lib/types"
 import { formatCOP, isSoldOut } from "@/lib/format"
 import { KIT_NAME, kitImageAlt, productImageAlt } from "@/lib/product-pages"
+
+const GALLERY_ALTS: Record<string, string> = {
+  "/images/uay-aceite-cacay-madera-horizontal.jpg":
+    "Frasco y caja del Aceite de Cacay UAY vistos desde arriba sobre madera",
+  "/images/uay-protector-solar-caja.jpg":
+    "Protector Solar Mineral UAY dentro de una caja abierta, junto a la caja del Aceite de Cacay",
+}
 import { kitSavingsAmount, kitSeparateTotal } from "@/lib/pricing"
 import { FillImage } from "@/components/fill-image"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -57,10 +64,15 @@ export function ProductSheet({ product, phone }: { product: StoreProduct; phone:
               ) : null}
             </figure>
             {rest.length > 0 ? (
-              <ul className="mt-4 grid grid-cols-2 gap-3">
+              <ul className="mt-4 grid grid-cols-1 gap-3">
                 {rest.map((src) => (
-                  <li key={src} className="relative aspect-[4/5] overflow-hidden bg-white">
-                    <FillImage src={src} alt={productImageAlt(product)} sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+                  <li key={src} className="relative aspect-[4/5] overflow-hidden bg-white sm:aspect-[5/4]">
+                    <FillImage
+                      src={src}
+                      alt={GALLERY_ALTS[src] ?? productImageAlt(product)}
+                      sizes="(min-width: 1024px) 46vw, 100vw"
+                      className="object-cover"
+                    />
                   </li>
                 ))}
               </ul>
@@ -134,7 +146,7 @@ export function KitSheet({ kit, phone }: { kit: KitContent; phone: string }) {
                 alt={kitImageAlt(kit)}
                 sizes="(min-width: 1024px) 46vw, 100vw"
                 priority
-                className="object-cover object-[center_45%]"
+                className="object-cover object-[center_42%]"
               />
             </div>
           </figure>

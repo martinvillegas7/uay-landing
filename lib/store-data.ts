@@ -6,6 +6,12 @@ import { ensureDatabaseReady } from "@/lib/db/bootstrap";
 import { products, siteContent, stockMovements } from "@/lib/db/schema";
 import { DEFAULT_PRODUCTS } from "@/lib/products";
 import { DEFAULT_SITE_CONTENT } from "@/lib/default-content";
+import {
+  mapLegacyContentImages,
+  mapLegacyProductImages,
+  refreshStorefrontContent,
+  refreshStorefrontProducts,
+} from "@/lib/legacy-storefront";
 import { alignStorefrontContent, alignStorefrontProducts } from "@/lib/pricing";
 import type { SiteContent, SiteContentKey, SpecPair, StoreProduct } from "@/lib/types";
 import { SITE_CONTENT_KEYS } from "@/lib/types";
@@ -29,7 +35,7 @@ function asSpecs(value: unknown): SpecPair[] {
 
 function normalize(row: typeof products.$inferSelect): StoreProduct {
   const images = Array.isArray(row.images) ? row.images.filter(Boolean) : [];
-  return {
+  return mapLegacyProductImages({
     ...row,
     num: row.num ?? "",
     eyebrow: row.eyebrow ?? "",
@@ -42,7 +48,7 @@ function normalize(row: typeof products.$inferSelect): StoreProduct {
     isFeatured: row.isFeatured ?? true,
     specs: asSpecs(row.specs),
     images: images.length > 0 ? images : row.image ? [row.image] : [],
-  };
+  });
 }
 
 async function readyDb() {
@@ -99,13 +105,14 @@ function mergeContent<K extends SiteContentKey>(key: K, value: unknown): SiteCon
   return { ...def, ...(value as object) } as SiteContent[K];
 }
 
-/** Catálogo y copys de la tienda pública, con precios y envío alineados. No escribe en la base. */
+/** Catálogo y copys de la tienda pública, con precios, envío, fotos y textos alineados. No escribe en la base. */
 export const getStorefrontData = cache(async (): Promise<{ products: StoreProduct[]; content: SiteContent }> => {
   const [products, content] = await Promise.all([getProducts(), getSiteContent()]);
-  const alignedProducts = alignStorefrontProducts(products);
+  const refreshedProducts = refreshStorefrontProducts(products);
+  const alignedProducts = alignStorefrontProducts(refreshedProducts);
   return {
     products: alignedProducts,
-    content: alignStorefrontContent(content, alignedProducts),
+    content: alignStorefrontContent(refreshStorefrontContent(content), alignedProducts),
   };
 });
 
@@ -120,7 +127,7 @@ export const getSiteContent = cache(async (): Promise<SiteContent> => {
     for (const key of SITE_CONTENT_KEYS) {
       result[key] = mergeContent(key, map.get(key));
     }
-    return result as unknown as SiteContent;
+    return mapLegacyContentImages(result as unknown as SiteContent);
   } catch (err) {
     console.error("[store-data] getSiteContent fallback:", err);
     return DEFAULT_SITE_CONTENT;

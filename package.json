@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --import ./scripts/register-ts-ext-loader.mjs --test lib/product-pages.test.ts lib/pricing.test.ts",
+    "test": "node --experimental-strip-types --import ./scripts/register-ts-ext-loader.mjs --test lib/product-pages.test.ts lib/pricing.test.ts lib/legacy-storefront.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

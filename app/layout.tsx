@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "aceite de cacay",
     "protector solar mineral FPS 70",
     "cosmética consciente",
-    "reef safe",
+    "filtros minerales",
     "cosmética Colombia",
     "Medellín",
   ],
