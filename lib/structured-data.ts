@@ -1,15 +1,12 @@
 import { WHATSAPP_DISPLAY, WHATSAPP_PHONE } from "@/lib/catalog"
 import { isSoldOut } from "@/lib/format"
-import { absoluteUrl, isLipCareProduct, OG_IMAGE, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import { KIT_PATH, productPath, publicCatalogProducts } from "@/lib/product-pages"
+import { absoluteUrl, OG_IMAGE, SITE_DESCRIPTION, SITE_LANGUAGE, SITE_NAME, SITE_URL } from "@/lib/site"
 import type { SiteContent, StoreProduct } from "@/lib/types"
 
 const ORG_ID = `${SITE_URL}/#organization`
 const BRAND_ID = `${SITE_URL}/#brand`
 const WEBSITE_ID = `${SITE_URL}/#website`
-
-function publicProducts(products: StoreProduct[]): StoreProduct[] {
-  return products.filter((product) => product.isVisible && !isLipCareProduct(product))
-}
 
 function productOffer(price: number, url: string, available: boolean) {
   return {
@@ -28,7 +25,7 @@ function productOffer(price: number, url: string, available: boolean) {
 }
 
 function productNode(product: StoreProduct) {
-  const url = `${SITE_URL}/#productos`
+  const url = `${SITE_URL}${productPath(product.slug)}`
   const image = absoluteUrl(product.image)
   return {
     "@type": "Product",
@@ -44,7 +41,7 @@ function productNode(product: StoreProduct) {
 }
 
 export function buildStructuredData(products: StoreProduct[], content: SiteContent) {
-  const catalog = publicProducts(products)
+  const catalog = publicCatalogProducts(products)
   const instagram = content.general.instagramUrl
   const beacons = content.general.beaconsUrl
   const phone = content.general.whatsappNumber || WHATSAPP_PHONE
@@ -52,7 +49,7 @@ export function buildStructuredData(products: StoreProduct[], content: SiteConte
   const whatsappUrl = `https://wa.me/${phone.replace(/\D/g, "") || WHATSAPP_PHONE}`
 
   const kit = content.kit
-  const kitUrl = `${SITE_URL}/#kit`
+  const kitUrl = `${SITE_URL}${KIT_PATH}`
   const kitProduct = {
     "@type": "Product",
     "@id": `${SITE_URL}/#kit-uay`,
@@ -68,7 +65,7 @@ export function buildStructuredData(products: StoreProduct[], content: SiteConte
     ...catalog.map((product, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${SITE_URL}/#productos`,
+      url: `${SITE_URL}${productPath(product.slug)}`,
       item: { "@id": `${SITE_URL}/#producto-${product.slug || product.id}` },
     })),
     {

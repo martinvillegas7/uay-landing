@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { navLinks } from "@/lib/catalog"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -36,7 +37,7 @@ export function Header({
 
       <div className="border-b border-ink/10">
         <div className="mx-auto flex h-[4.25rem] max-w-[1280px] items-center justify-between gap-6 px-5 lg:h-[4.75rem] lg:px-10">
-          <a href="#inicio" className="shrink-0" aria-label="UAY, inicio">
+          <Link href="/" className="shrink-0" aria-label="UAY, inicio">
             <Image
               src="/images/logo-dark.png"
               alt="UAY Sabiduría Ancestral"
@@ -45,7 +46,7 @@ export function Header({
               sizes="56px"
               className="h-12 w-12 lg:h-14 lg:w-14"
             />
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-7 xl:gap-9 lg:flex" aria-label="Principal">
             {navLinks.map((link) => (

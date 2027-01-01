@@ -1,11 +1,8 @@
 import { WHATSAPP_DISPLAY, WHATSAPP_PHONE } from "@/lib/catalog"
 import { formatCOP } from "@/lib/format"
-import { isLipCareProduct, SITE_NAME, SITE_URL } from "@/lib/site"
+import { KIT_PATH, productPath, publicCatalogProducts } from "@/lib/product-pages"
+import { SITE_NAME, SITE_URL } from "@/lib/site"
 import type { SiteContent, StoreProduct } from "@/lib/types"
-
-function publicProducts(products: StoreProduct[]): StoreProduct[] {
-  return products.filter((product) => product.isVisible && !isLipCareProduct(product))
-}
 
 function productBlock(product: StoreProduct): string {
   const specs = product.specs.map((spec) => `  - ${spec.label}: ${spec.value}`).join("\n")
@@ -19,6 +16,7 @@ function productBlock(product: StoreProduct): string {
     `- Resumen: ${product.paragraph ?? product.eyebrow}`,
     product.note ? `- Nota: ${product.note}` : null,
     specs ? `- Ficha:\n${specs}` : null,
+    `- Ficha pública: ${SITE_URL}${productPath(product.slug)}`,
     `- Pedido: ${SITE_URL}/#productos`,
   ]
     .filter(Boolean)
@@ -26,7 +24,7 @@ function productBlock(product: StoreProduct): string {
 }
 
 export function buildLlmsTxt(products: StoreProduct[], content: SiteContent): string {
-  const catalog = publicProducts(products)
+  const catalog = publicCatalogProducts(products)
   const phone = content.general.whatsappDisplay || WHATSAPP_DISPLAY
   const phoneDigits = (content.general.whatsappNumber || WHATSAPP_PHONE).replace(/\D/g, "") || WHATSAPP_PHONE
   const instagramHandle = content.general.instagramHandle.replace(/^@/, "")
@@ -76,6 +74,7 @@ ${productSections}
 - Qué incluye:
 ${kitIncludes}
 - Resumen: ${kit.description}
+- Ficha pública: ${SITE_URL}${KIT_PATH}
 - Pedido: ${SITE_URL}/#kit
 
 ## Ingredientes clave y beneficios
@@ -106,7 +105,9 @@ ${faq}
 - [Instagram](${content.general.instagramUrl}): @${instagramHandle}.
 - [Beacons](${content.general.beaconsUrl}): enlaces oficiales de la marca.
 - [Catálogo](${SITE_URL}/#productos): Aceite de Cacay y Protector Solar Mineral FPS 70.
-- [Kit UAY](${SITE_URL}/#kit): ritual completo de día y noche.
+${catalog.map((product) => `- [${product.name}](${SITE_URL}${productPath(product.slug)}): ficha pública.`).join("\n")}
+- [Kit UAY](${SITE_URL}${KIT_PATH}): ficha pública del ritual completo de día y noche.
+- [Kit UAY en la portada](${SITE_URL}/#kit): ritual completo de día y noche.
 - [Preguntas frecuentes](${SITE_URL}/#faq): uso, envíos y pagos.
 
 ## Recursos para buscadores

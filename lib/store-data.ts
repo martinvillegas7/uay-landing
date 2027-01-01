@@ -88,7 +88,8 @@ export const getProductByIdOrSlug = cache(async (idOrSlug: string, includeHidden
     console.error("[store-data] getProductByIdOrSlug fallback:", err);
   }
   const p = fallbackProducts().find((x) => x.id === idOrSlug || x.slug === idOrSlug);
-  return p ?? null;
+  if (!p) return null;
+  return includeHidden || p.isVisible ? p : null;
 });
 
 function mergeContent<K extends SiteContentKey>(key: K, value: unknown): SiteContent[K] {

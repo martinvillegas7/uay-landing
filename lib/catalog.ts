@@ -19,9 +19,9 @@ export const messages = {
 } as const
 
 export const navLinks = [
-  { name: "Productos", href: "#productos" },
-  { name: "El Ritual", href: "#ritual" },
-  { name: "Ingredientes", href: "#ingredientes" },
-  { name: "Kit UAY", href: "#kit" },
-  { name: "FAQ", href: "#faq" },
+  { name: "Productos", href: "/#productos" },
+  { name: "El Ritual", href: "/#ritual" },
+  { name: "Ingredientes", href: "/#ingredientes" },
+  { name: "Kit UAY", href: "/#kit" },
+  { name: "FAQ", href: "/#faq" },
 ] as const

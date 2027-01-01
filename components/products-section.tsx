@@ -1,5 +1,7 @@
+import Link from "next/link"
 import type { StoreProduct } from "@/lib/types"
 import { formatCOP } from "@/lib/format"
+import { productPath } from "@/lib/product-pages"
 import { FillImage } from "@/components/fill-image"
 import { WhatsAppButton } from "@/components/whatsapp-button"
 
@@ -41,21 +43,25 @@ export function ProductsSection({
             return (
               <article key={product.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                 <figure className={reversed ? "lg:order-2" : undefined}>
-                  <div className="relative aspect-[4/5] overflow-hidden bg-white sm:aspect-[5/4]">
-                    <FillImage
-                      src={product.image}
-                      alt={product.imageAlt || `${product.name} de UAY Sabiduría Ancestral`}
-                      sizes="(min-width: 1024px) 46vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
+                  <Link href={productPath(product.slug)} className="block">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-white sm:aspect-[5/4]">
+                      <FillImage
+                        src={product.image}
+                        alt={product.imageAlt || `${product.name} de UAY Sabiduría Ancestral`}
+                        sizes="(min-width: 1024px) 46vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </Link>
                   <figcaption className="mt-3 text-[10px] font-medium uppercase tracking-[0.22em] text-earth">{product.caption}</figcaption>
                 </figure>
 
                 <div>
                   <p className="text-[11px] font-medium tracking-[0.22em] text-gold">{product.num}</p>
                   <h3 className="mt-3 font-serif text-4xl leading-[1.02] font-medium tracking-[-0.02em] text-ink sm:text-5xl">
-                    {product.shortName || product.name}
+                    <Link href={productPath(product.slug)} className="transition-colors hover:text-forest">
+                      {product.shortName || product.name}
+                    </Link>
                   </h3>
                   <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.18em] text-earth">{product.eyebrow}</p>
 
