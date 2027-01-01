@@ -24,9 +24,9 @@ function product(overrides: Partial<StoreProduct> = {}): StoreProduct {
     eyebrow: "100% puro · prensado en frío",
     size: "25 ml",
     caption: "Aceite de Cacay · 25 ml",
-    imageAlt: "Aceite de Cacay UAY en frasco ámbar con gotero, junto a su caja verde con folio dorado.",
+    imageAlt: "Frasco y caja del Aceite de Cacay UAY sobre una tabla de madera",
     paragraph:
-      "Regenerador celular, 100% natural y no comedogénico. Su retinol vegetal — vitamina A, tres veces más concentrada que en la rosa mosqueta — junto con las vitaminas E y F (omega 3 y 6) estimula colágeno y elastina, atenúa manchas, cicatrices, estrías y líneas de expresión, y aporta luminosidad sin sensación grasa. Equilibra el pH y el sebo: también para piel sensible o con acné.",
+      "Unas gotas doradas, prensadas en frío, para cerrar el día. El aceite de cacay nutre, suaviza y aporta luminosidad, con una textura que se absorbe sin sensación pesada. Un cuidado reconfortante, también para piel sensible.",
     note: null,
     specs: [{ label: "Formato", value: "25 ml" }],
     whatsappMessage: "Hola UAY, quiero pedir el Aceite de Cacay 100% Puro (25 ml · $95.000 COP).",
@@ -34,8 +34,8 @@ function product(overrides: Partial<StoreProduct> = {}): StoreProduct {
     price: 95000,
     stock: 10,
     lowStockThreshold: 5,
-    image: "/images/uay-real-aceite-caja.jpg",
-    images: ["/images/uay-real-aceite-caja.jpg"],
+    image: "/images/uay-aceite-cacay-madera.jpg",
+    images: ["/images/uay-aceite-cacay-madera.jpg", "/images/uay-aceite-cacay-madera-horizontal.jpg"],
     isAvailable: true,
     isFeatured: true,
     isVisible: true,
@@ -53,10 +53,10 @@ function solar(overrides: Partial<StoreProduct> = {}): StoreProduct {
     size: "50 ml",
     paragraph:
       "Protección de amplio espectro UVA + UVB, FPS 70. Filtros 100% minerales: óxido de zinc y dióxido de titanio non-nano. Textura liviana, toque seco y transparencia inmediata, sin rastro blanco ni acartonado. Enriquecido con vitamina E, rosa mosqueta y manteca de karité.",
-    note: "Seguro para los arrecifes. Libre de oxibenzona y octinoxato. Biodegradable.",
+    note: "Libre de oxibenzona y octinoxato.",
     price: 85000,
-    image: "/images/cream-swoosh.jpg",
-    images: ["/images/cream-swoosh.jpg"],
+    image: "/images/uay-hero-productos-piedra.jpg",
+    images: ["/images/uay-hero-productos-piedra.jpg", "/images/uay-protector-solar-caja.jpg"],
     sortOrder: 2,
     ...overrides,
   })
@@ -64,10 +64,10 @@ function solar(overrides: Partial<StoreProduct> = {}): StoreProduct {
 
 const kit: KitContent = {
   eyebrow: "Kit UAY",
-  title: "El ritual completo.",
-  subtitle: "Un regalo con propósito.",
+  title: "Una semilla. Dos rituales.",
+  subtitle: "Para ti o para regalar.",
   description:
-    "El protector mineral abre el día. El aceite de cacay cierra la noche. Juntos son un gesto entero: para ti, o para alguien a quien quieras cuidar con calma.",
+    "Lleva el Protector Solar Mineral FPS 70 de 50 ml y el Aceite de Cacay 100% Puro de 25 ml. Protección para empezar el día y unas gotas de aceite para despedirlo.",
   includes: [
     { name: "Protector Solar Mineral", when: "Día · FPS 70 · 50 ml", price: 85000 },
     { name: "Aceite de Cacay", when: "Noche · 100% puro · 25 ml", price: 95000 },
@@ -76,8 +76,8 @@ const kit: KitContent = {
   price: 160000,
   cta: "Pedir el ritual",
   whatsappMessage: "Hola UAY, quiero el Kit UAY · El Ritual Completo: Protector Solar Mineral de día y Aceite de Cacay de noche.",
-  image: "/images/uay-real-flatlay.jpg",
-  imageAlt: "Flat lay del Kit UAY: protector solar mineral, aceite de cacay y caja sobre la bolsa de algodón.",
+  image: "/images/uay-kit-caja-abierta.jpg",
+  imageAlt: "Kit UAY en una caja abierta con Aceite de Cacay y Protector Solar Mineral",
 }
 
 describe("public catalog pages", () => {
@@ -114,9 +114,9 @@ describe("public catalog pages", () => {
     const aceiteDescription = productMetaDescription(aceite)
     const solarDescription = productMetaDescription(protector)
     const kitDescription = kitMetaDescription(kit)
-    assert.match(aceiteDescription, /Regenerador|100% natural/)
+    assert.match(aceiteDescription, /nutre|luminosidad|cacay/)
     assert.match(solarDescription, /FPS 70/)
-    assert.match(kitDescription, /protector mineral|aceite de cacay/)
+    assert.match(kitDescription, /Protector Solar Mineral|Aceite de Cacay/)
     assert.notEqual(aceiteDescription, solarDescription)
     assert.notEqual(aceiteDescription, kitDescription)
   })

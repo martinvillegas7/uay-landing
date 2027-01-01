@@ -26,13 +26,23 @@ export function RitualSection({ ritual }: { ritual: RitualContent }) {
         </div>
       </div>
 
+      {ritual.gallery?.length ? (
+        <div className="mx-auto grid max-w-[1200px] gap-4 px-5 pb-10 sm:grid-cols-3 sm:px-8 lg:px-10">
+          {ritual.gallery.map((item) => (
+            <figure key={item.src} className="relative aspect-[4/5] overflow-hidden bg-stone">
+              <FillImage src={item.src} alt={item.alt} sizes="(min-width: 640px) 30vw, 100vw" className="object-cover" />
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
       <figure className="relative">
         <div className="relative h-[52vw] min-h-[280px] max-h-[560px] overflow-hidden bg-forest">
           <FillImage
             src={ritual.image}
             alt={ritual.imageAlt}
             sizes="100vw"
-            className="object-cover object-[center_28%]"
+            className="object-cover object-[center_35%]"
           />
         </div>
         <figcaption className="mx-auto flex max-w-[1200px] items-baseline justify-between gap-6 px-5 py-4 sm:px-8 lg:px-10">

@@ -134,7 +134,7 @@ export function KitSheet({ kit, phone }: { kit: KitContent; phone: string }) {
                 alt={kitImageAlt(kit)}
                 sizes="(min-width: 1024px) 46vw, 100vw"
                 priority
-                className="object-cover object-[center_45%]"
+                className="object-cover object-[center_42%]"
               />
             </div>
           </figure>

@@ -61,7 +61,7 @@ No hay Lip Care ni otras referencias de producto en el catálogo público.
 - Marca: UAY – Sabiduría Ancestral.
 - Origen: Medellín, Antioquia, Colombia.
 - Área de servicio: toda Colombia.
-- Propuesta: menos pasos, más intención. Un ritual de día y noche.
+- Propuesta: Vuelve a la raíz. Un ritual de día y noche.
 - Pedido y asesoría: un solo WhatsApp, ${phone}.
 - No hay tienda con carrito: el pedido se confirma por WhatsApp.
 
@@ -82,9 +82,9 @@ ${kitIncludes}
 
 ## Ingredientes clave y beneficios
 
-- Aceite de Cacay 100% puro, prensado en frío. Retinol natural (vitamina A), vitaminas E y F (omega 3 y 6). Regenerador, no comedogénico, equilibra pH y sebo.
+- Aceite de Cacay 100% puro, prensado en frío. Nutre, suaviza y aporta luminosidad. Cuidado reconfortante, también para piel sensible.
 - Protector Solar Mineral FPS 70. Filtros 100% minerales non-nano: óxido de zinc y dióxido de titanio. Amplio espectro UVA + UVB. Enriquecido con vitamina E, rosa mosqueta y manteca de karité.
-- Compromiso con los arrecifes: libre de oxibenzona y octinoxato, biodegradable, pensado para no dañar el coral.
+- Libre de oxibenzona y octinoxato.
 
 ## Modo de uso
 

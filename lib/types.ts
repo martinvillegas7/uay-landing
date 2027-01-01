@@ -88,6 +88,11 @@ export interface RitualStep {
   text: string;
 }
 
+export interface RitualGalleryImage {
+  src: string;
+  alt: string;
+}
+
 export interface RitualContent {
   eyebrow: string;
   title: string;
@@ -96,6 +101,7 @@ export interface RitualContent {
   steps: RitualStep[];
   image: string;
   imageAlt: string;
+  gallery: RitualGalleryImage[];
   closing: string;
   caption: string;
 }

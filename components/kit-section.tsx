@@ -19,7 +19,7 @@ export function KitSection({ kit, phone }: { kit: KitContent; phone: string }) {
               src={kit.image}
               alt={kit.imageAlt || "Kit UAY: protector solar mineral y aceite de cacay"}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[center_45%]"
+              className="object-cover object-[center_42%]"
             />
           </Link>
         </figure>

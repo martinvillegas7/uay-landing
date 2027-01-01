@@ -11,13 +11,13 @@ export const SITE_TITLE =
   "UAY – Sabiduría Ancestral | Aceite de Cacay y Protector Solar Mineral FPS 70"
 
 export const SITE_DESCRIPTION =
-  "Cosmética consciente en Medellín, Colombia. Aceite de Cacay 100% puro y Protector Solar Mineral FPS 70, seguro para los arrecifes. Envíos a toda Colombia."
+  "Cosmética consciente en Medellín, Colombia. Aceite de Cacay 100% puro y Protector Solar Mineral FPS 70, libre de oxibenzona y octinoxato. Envíos a toda Colombia."
 
 export const OG_IMAGE = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "UAY – Sabiduría Ancestral: Aceite de Cacay 100% puro y Protector Solar Mineral FPS 70, cosmética consciente en Medellín.",
+  alt: "UAY – Sabiduría Ancestral: Aceite de Cacay y Protector Solar Mineral sobre piedra natural. Vuelve a la raíz.",
 } as const
 
 export function absoluteUrl(path = "/"): string {
