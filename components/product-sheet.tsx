@@ -57,10 +57,10 @@ export function ProductSheet({ product, phone }: { product: StoreProduct; phone:
               ) : null}
             </figure>
             {rest.length > 0 ? (
-              <ul className="mt-4 grid grid-cols-2 gap-3">
+              <ul className="mt-4 grid grid-cols-1 gap-3">
                 {rest.map((src) => (
-                  <li key={src} className="relative aspect-[4/5] overflow-hidden bg-white">
-                    <FillImage src={src} alt={productImageAlt(product)} sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+                  <li key={src} className="relative aspect-[4/5] overflow-hidden bg-white sm:aspect-[5/4]">
+                    <FillImage src={src} alt={productImageAlt(product)} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
                   </li>
                 ))}
               </ul>

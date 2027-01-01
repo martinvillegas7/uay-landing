@@ -42,7 +42,7 @@ export function RitualSection({ ritual }: { ritual: RitualContent }) {
             src={ritual.image}
             alt={ritual.imageAlt}
             sizes="100vw"
-            className="object-cover object-[center_35%]"
+            className="object-cover object-center"
           />
         </div>
         <figcaption className="mx-auto flex max-w-[1200px] items-baseline justify-between gap-6 px-5 py-4 sm:px-8 lg:px-10">

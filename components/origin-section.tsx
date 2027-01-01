@@ -28,7 +28,7 @@ export function OriginSection({ origin, phone }: { origin: OriginContent; phone:
       </div>
 
       <div className="relative min-h-[560px] bg-forest lg:min-h-[680px]">
-        <FillImage src={origin.reefImage} alt={origin.reefImageAlt} sizes="100vw" className="object-cover" />
+        <FillImage src={origin.reefImage} alt={origin.reefImageAlt} sizes="100vw" className="object-cover object-[78%_center]" />
         <div className="absolute inset-0 bg-gradient-to-r from-forest/80 via-forest/45 to-forest/10" />
         <div className="relative z-10 mx-auto flex min-h-[560px] max-w-[1200px] items-end px-5 py-14 sm:px-8 lg:min-h-[680px] lg:items-center lg:px-10 lg:py-20">
           <div className="max-w-xl text-linen">
