@@ -150,3 +150,35 @@ export function buildKitPageJsonLd(kit: KitContent) {
 export function publicSitemapPaths(products: StoreProduct[]): string[] {
   return ["/", ...publicCatalogProducts(products).map((product) => productPath(product.slug)), KIT_PATH]
 }
+
+function parseStableDate(value: string | Date | null | undefined): Date | undefined {
+  if (value == null || value === "") return undefined
+  const date = value instanceof Date ? new Date(value.getTime()) : new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date
+}
+
+/** Fecha de contenido del producto: `updatedAt`, o `createdAt` si no hay actualización. */
+export function productContentDate(product: StoreProduct): Date | undefined {
+  return parseStableDate(product.updatedAt) ?? parseStableDate(product.createdAt)
+}
+
+function latestPublicProductDate(products: StoreProduct[]): Date | undefined {
+  let latest: Date | undefined
+  for (const product of publicCatalogProducts(products)) {
+    const date = productContentDate(product)
+    if (!date) continue
+    if (!latest || date.getTime() > latest.getTime()) latest = date
+  }
+  return latest
+}
+
+/**
+ * lastmod estable para una URL del sitemap.
+ * Fichas: fecha del producto. Portada y kit: la más reciente de los productos públicos.
+ * Sin fechas fiables (respaldo estático) se omite lastmod.
+ */
+export function sitemapLastModified(path: string, products: StoreProduct[]): Date | undefined {
+  if (path === "/" || path === KIT_PATH) return latestPublicProductDate(products)
+  const product = publicCatalogProducts(products).find((item) => productPath(item.slug) === path)
+  return product ? productContentDate(product) : latestPublicProductDate(products)
+}

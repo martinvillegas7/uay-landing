@@ -11,6 +11,7 @@ import {
   productPageTitle,
   publicCatalogProducts,
   publicSitemapPaths,
+  sitemapLastModified,
 } from "./product-pages"
 import type { KitContent, StoreProduct } from "./types"
 
@@ -152,5 +153,45 @@ describe("public catalog pages", () => {
       KIT_PATH,
     ])
     assert.deepEqual(publicSitemapPaths([product(), solar({ isVisible: false })]), ["/", "/productos/aceite-cacay", KIT_PATH])
+  })
+
+  it("usa updatedAt del producto como lastmod y no la hora de generación", () => {
+    const aceiteUpdated = "2026-11-04T10:00:00.000Z"
+    const solarUpdated = "2026-12-20T18:30:00.000Z"
+    const products = [
+      product({ createdAt: "2026-10-01T00:00:00.000Z", updatedAt: aceiteUpdated }),
+      solar({ createdAt: "2026-10-02T00:00:00.000Z", updatedAt: solarUpdated }),
+    ]
+    const before = Date.now()
+
+    assert.equal(sitemapLastModified("/productos/aceite-cacay", products)?.toISOString(), aceiteUpdated)
+    assert.equal(sitemapLastModified("/productos/protector-solar", products)?.toISOString(), solarUpdated)
+    assert.equal(sitemapLastModified("/", products)?.toISOString(), solarUpdated)
+    assert.equal(sitemapLastModified(KIT_PATH, products)?.toISOString(), solarUpdated)
+
+    const firstPass = publicSitemapPaths(products).map((path) => sitemapLastModified(path, products)?.toISOString())
+    const secondPass = publicSitemapPaths(products).map((path) => sitemapLastModified(path, products)?.toISOString())
+    assert.deepEqual(firstPass, secondPass)
+    for (const value of firstPass) {
+      assert.ok(value)
+      assert.ok(Date.parse(value) < before)
+    }
+  })
+
+  it("cae a createdAt si el producto no trae updatedAt", () => {
+    const createdAt = "2026-09-15T08:00:00.000Z"
+    const products = [product({ createdAt, updatedAt: null }), solar({ createdAt: null, updatedAt: null })]
+
+    assert.equal(sitemapLastModified("/productos/aceite-cacay", products)?.toISOString(), createdAt)
+    assert.equal(sitemapLastModified("/productos/protector-solar", products), undefined)
+    assert.equal(sitemapLastModified("/", products)?.toISOString(), createdAt)
+    assert.equal(sitemapLastModified(KIT_PATH, products)?.toISOString(), createdAt)
+  })
+
+  it("omite lastmod cuando el catálogo de respaldo no trae fechas", () => {
+    const products = [product(), solar()]
+    for (const path of publicSitemapPaths(products)) {
+      assert.equal(sitemapLastModified(path, products), undefined)
+    }
   })
 })
